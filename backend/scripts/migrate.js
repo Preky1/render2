@@ -11,11 +11,15 @@ const bcrypt = require('bcryptjs');
 const { Pool } = require('pg');
 
 async function run() {
+  const dbUrl = process.env.DATABASE_URL || '';
+  const needsSsl =
+    process.env.DATABASE_SSL === 'true' ||
+    dbUrl.includes('render.com') ||
+    dbUrl.includes('onrender.com');
+
   const pool = new Pool({
-    connectionString: process.env.DATABASE_URL,
-    ssl: process.env.DATABASE_SSL === 'true'
-      ? { rejectUnauthorized: false }
-      : undefined,
+    connectionString: dbUrl,
+    ssl: needsSsl ? { rejectUnauthorized: false } : undefined,
   });
 
   // 1. Apply schema
