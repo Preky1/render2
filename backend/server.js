@@ -10,9 +10,27 @@ const dashboardRoutes = require('./routes/dashboardRoutes');
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// CORS: allow only the configured frontend in production
+// CORS: allow the configured frontend(s) plus any *.vercel.app preview
+// domain, so the first deploy works before FRONTEND_URL is set.
+// Set STRICT_CORS=true to allow only FRONTEND_URL.
+const allowedOrigins = (process.env.FRONTEND_URL || '')
+  .split(',')
+  .map((s) => s.trim())
+  .filter(Boolean);
+
+const strict = process.env.STRICT_CORS === 'true';
+
+function isAllowed(origin) {
+  if (!origin) return true; // curl / same-origin tools
+  if (allowedOrigins.includes(origin)) return true;
+  if (!strict && /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(origin)) return true;
+  return false;
+}
+
 const corsOptions = {
-  origin: process.env.FRONTEND_URL ? process.env.FRONTEND_URL.split(',') : '*',
+  origin(origin, callback) {
+    callback(null, isAllowed(origin));
+  },
   methods: ['GET', 'POST', 'PUT', 'DELETE'],
   credentials: true,
 };

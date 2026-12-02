@@ -166,7 +166,45 @@ search and dashboard statistics (23 checks).
 
 ## Deployment
 
-### Backend → Render
+The project is configured for **automatic deployment**.
+
+### Automatic deployment — one-time setup
+
+**Backend + Database (Render Blueprint):**
+
+1. Render Dashboard → **New → Blueprint** → select the `Preky1/render2` repository.
+2. Render reads `render.yaml` and automatically creates:
+   - the `student-tax-mis-db` PostgreSQL database,
+   - the `student-tax-mis-api` Web Service (root `backend`, `npm install` / `npm start`),
+   - a generated `JWT_SECRET`,
+   - the `DATABASE_URL` wiring.
+3. Fill in the three prompts during blueprint creation:
+   - `ADMIN_EMAIL` — the login email for the first administrator
+   - `ADMIN_PASSWORD` — the login password (set on first boot; also set `ADMIN_NAME`)
+4. On first boot the service runs `scripts/migrate.js`, which applies
+   `database/schema.sql` and creates the admin account automatically —
+   no manual SQL or `createAdmin` run needed.
+5. Auto-deploy is on: every push to `main` redeploys the backend.
+
+**Frontend (Vercel):**
+
+1. Vercel → **Add New → Project** → import `Preky1/render2`.
+   The `frontend/vercel.json` sets the framework (Vite), build command and
+   output directory, so the defaults are correct (Root Directory: `frontend`).
+2. Add the environment variable `VITE_API_URL` = your Render backend URL,
+   e.g. `https://student-tax-mis-api.onrender.com` (no trailing slash).
+3. Deploy. Every push to `main` redeploys automatically.
+
+**CORS:** the backend accepts requests from any `https://*.vercel.app`
+origin plus the exact `FRONTEND_URL` you configure, so login works on the
+first Vercel deploy before you set `FRONTEND_URL`. Once you have your final
+Vercel URL (or a custom domain), set `FRONTEND_URL` on the Render service
+and optionally set `STRICT_CORS=true` to restrict CORS to that origin only.
+
+### Manual deployment (alternative, without Blueprint)
+
+<details>
+<summary>Manual steps</summary>
 
 1. Create a **PostgreSQL** database on Render (New → PostgreSQL).
    Copy the **Internal Database URL**.
@@ -202,8 +240,10 @@ DATABASE_URL="postgresql://...render..." npm run createAdmin
    - `VITE_API_URL` = your Render backend URL, e.g. `https://your-service.onrender.com`
 3. After the frontend is deployed, copy its URL (e.g. `https://render2.vercel.app`)
    into the Render backend's `FRONTEND_URL` environment variable. The backend
-   CORS policy only accepts requests from this origin, so this step is
-   required for the login to work in production.
+   CORS policy accepts requests from this origin (plus `*.vercel.app`), so this
+   step locks in your final domain.
+
+</details>
 
 ## Troubleshooting
 
