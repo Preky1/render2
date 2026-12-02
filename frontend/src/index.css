@@ -100,12 +100,20 @@ a { color: var(--primary); text-decoration: none; }
 /* ---------- Navbar ---------- */
 .navbar {
   display: flex; align-items: center; justify-content: space-between;
-  background: var(--card);
+  background: linear-gradient(90deg, #1a56db 0%, #1e429f 100%);
   padding: 14px 24px;
-  border-bottom: 1px solid var(--border);
+  border-bottom: none;
+  box-shadow: 0 2px 8px rgba(26,86,219,0.18);
 }
+.navbar strong { color: #fff; font-size: 15px; letter-spacing: 0.01em; }
 .navbar-right { display: flex; align-items: center; gap: 14px; }
-.navbar-user { color: var(--muted); font-size: 14px; }
+.navbar-user { color: rgba(255,255,255,0.8); font-size: 14px; }
+.navbar .btn-outline {
+  border-color: rgba(255,255,255,0.4);
+  color: #fff;
+  background: rgba(255,255,255,0.08);
+}
+.navbar .btn-outline:hover { background: rgba(255,255,255,0.18); }
 
 /* ---------- Cards & pages ---------- */
 .page-header {
