@@ -20,13 +20,17 @@ const { newDb } = require('pg-mem');
 
 // ---- Create in-memory Postgres and load the real schema ----
 const mem = newDb();
-const schema = fs.readFileSync(path.join(__dirname, '..', '..', 'database', 'schema.sql'), 'utf8');
-mem.public.query(schema.replace(/--.*$/gm, '')); // strip comments
+let schema = fs.readFileSync(path.join(__dirname, '..', '..', 'database', 'schema.sql'), 'utf8');
+// Strip comments
+schema = schema.replace(/--.*$/gm, '');
+// pg-mem doesn't support PL/pgSQL DO blocks, so remove them
+schema = schema.replace(/DO \$\$.*?\$\$/gs, '');
+mem.public.query(schema);
 
 async function seedAdmin() {
   const hash = await bcrypt.hash('Admin123!', 10);
   await mem.public.query(
-    `INSERT INTO users (name, email, password) VALUES ('Test Admin', 'admin@test.com', '${hash}')`
+    `INSERT INTO users (name, email, password, role) VALUES ('Test Admin', 'admin@test.com', '${hash}', 'admin')`
   );
 }
 async function seedStudents() {

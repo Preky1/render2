@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 
 export default function Login() {
@@ -19,11 +19,16 @@ export default function Login() {
     }
     setLoading(true);
     try {
-      await login(email, password);
-      navigate('/app/dashboard');
+      const data = await login(email, password);
+      // Redirect based on role
+      if (data.user?.role === 'student') {
+        navigate('/student/dashboard');
+      } else {
+        navigate('/app/dashboard');
+      }
     } catch (err) {
       setError(
-        err.response?.data?.message || 'Login failed. Check that the backend is running.'
+        err.response?.data?.message || 'Login failed. Check your credentials.'
       );
     } finally {
       setLoading(false);
@@ -33,19 +38,23 @@ export default function Login() {
   return (
     <div className="login-page">
       <form className="login-card" onSubmit={handleSubmit}>
-        <h1>Student Tax MIS</h1>
-        <p className="login-subtitle">Administrator login</p>
+        {/* UNILAK branding */}
+        <div className="login-brand">
+          <div className="login-brand-icon">🎓</div>
+          <h1>UNILAK</h1>
+          <p className="login-subtitle">Student Information System</p>
+        </div>
 
         {error && <div className="alert alert-error">{error}</div>}
 
         <div className="form-group">
-          <label htmlFor="email">Email</label>
+          <label htmlFor="email">Email Address</label>
           <input
             id="email"
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="admin@example.com"
+            placeholder="your.email@unilak.ac.rw"
             autoComplete="username"
           />
         </div>
@@ -63,8 +72,12 @@ export default function Login() {
         </div>
 
         <button type="submit" className="btn btn-primary btn-block" disabled={loading}>
-          {loading ? 'Signing in…' : 'Login'}
+          {loading ? 'Signing in…' : 'Sign In'}
         </button>
+
+        <div className="login-back">
+          <Link to="/">← Back to Home</Link>
+        </div>
       </form>
     </div>
   );

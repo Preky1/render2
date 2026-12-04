@@ -7,9 +7,9 @@ const {
   updateStudent,
   deleteStudent,
 } = require('../controllers/studentController');
-const { requireAuth } = require('../middleware/authMiddleware');
+const { requireAdmin } = require('../middleware/authMiddleware');
 
-router.use(requireAuth);
+router.use(requireAdmin); // Admin-only student management
 
 router.get('/', getStudents);
 router.get('/:id', getStudentById);

@@ -1,3 +1,4 @@
+const bcrypt = require('bcryptjs');
 const db = require('../config/database');
 
 // GET /api/students
@@ -113,27 +114,69 @@ async function getStudentById(req, res) {
 
 // POST /api/students
 async function createStudent(req, res) {
-  const { student_id, full_name, email, phone, program, year } = req.body;
+  const {
+    student_id, full_name, email, phone, program, year,
+    campus, faculty, option_field,
+    create_account, password,
+  } = req.body;
 
   if (!student_id || !full_name || !email || !phone || !program || !year) {
     return res.status(400).json({ message: 'All fields are required' });
   }
 
+  const client = await db.getClient();
   try {
-    const { rows } = await db.query(
-      `INSERT INTO students (student_id, full_name, email, phone, program, year)
-       VALUES ($1, $2, $3, $4, $5, $6)
+    await client.query('BEGIN');
+
+    let userId = null;
+
+    // Optionally create a linked student user account
+    if (create_account) {
+      const pwd = password || student_id; // default password = student ID
+      const hash = await bcrypt.hash(pwd, 10);
+      const userResult = await client.query(
+        `INSERT INTO users (name, email, password, role)
+         VALUES ($1, $2, $3, 'student')
+         RETURNING id`,
+        [full_name.trim(), email.toLowerCase().trim(), hash]
+      );
+      userId = userResult.rows[0].id;
+    }
+
+    const { rows } = await client.query(
+      `INSERT INTO students (user_id, student_id, full_name, email, phone, program, year, campus, faculty, option_field)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
        RETURNING *`,
-      [student_id.trim(), full_name.trim(), email.toLowerCase().trim(), phone.trim(), program.trim(), Number(year)]
+      [
+        userId,
+        student_id.trim(),
+        full_name.trim(),
+        email.toLowerCase().trim(),
+        phone.trim(),
+        program.trim(),
+        Number(year),
+        campus || 'Main Campus',
+        faculty || null,
+        option_field || null,
+      ]
     );
-    return res.status(201).json(rows[0]);
+
+    await client.query('COMMIT');
+    return res.status(201).json({
+      ...rows[0],
+      account_created: !!userId,
+      default_password: create_account && !password ? student_id.trim() : undefined,
+    });
   } catch (err) {
+    await client.query('ROLLBACK');
     if (err.code === '23505') {
       const field = err.constraint && err.constraint.includes('email') ? 'email' : 'student ID';
       return res.status(409).json({ message: `A student with this ${field} already exists` });
     }
     console.error('[studentController.createStudent]', err);
     return res.status(500).json({ message: 'Server error' });
+  } finally {
+    client.release();
   }
 }
 

@@ -29,7 +29,7 @@ export default function StudentNew() {
       </div>
       {error && <div className="alert alert-error">{error}</div>}
       <div className="card">
-        <StudentForm onSubmit={handleSubmit} loading={loading} submitLabel="Create Student" />
+        <StudentForm onSubmit={handleSubmit} loading={loading} submitLabel="Create Student" showAccountCreation />
       </div>
     </div>
   );

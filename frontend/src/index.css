@@ -566,3 +566,1113 @@ input:focus, select:focus { outline: 2px solid rgba(26,86,219,0.25); border-colo
   .landing-steps { flex-direction: column; align-items: center; }
   .landing-step { max-width: 100%; }
 }
+
+
+/* ============================================================
+   UNILAK LANDING PAGE
+   ============================================================ */
+
+.unilak-landing {
+  min-height: 100vh;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: #1f2937;
+  overflow-x: hidden;
+  background: #fff;
+}
+
+/* ---- UNILAK Navbar ---- */
+.unilak-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 999;
+  background: rgba(10, 20, 60, 0.92);
+  backdrop-filter: blur(14px);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+.unilak-nav.scrolled {
+  background: #0a143c;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+}
+.unilak-nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+}
+.unilak-nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.unilak-brand-logo {
+  font-size: 28px;
+}
+.unilak-brand-name {
+  font-size: 20px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 0.02em;
+}
+.unilak-brand-sub {
+  font-size: 11px;
+  color: rgba(255,255,255,0.55);
+  margin-top: -2px;
+}
+.unilak-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.unilak-nav-link {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.75);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s;
+}
+.unilak-nav-link:hover {
+  color: #fff;
+  background: rgba(255,255,255,0.08);
+}
+.unilak-nav-login-btn {
+  background: #1a56db;
+  color: #fff !important;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 8px;
+  margin-left: 8px;
+  transition: background 0.15s, transform 0.15s;
+}
+.unilak-nav-login-btn:hover {
+  background: #1e429f;
+  transform: translateY(-1px);
+}
+.unilak-hamburger {
+  display: none;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+/* ---- UNILAK Hero ---- */
+.unilak-hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #060c2b 0%, #0d1f6e 45%, #1a56db 100%);
+  overflow: hidden;
+  padding-top: 68px;
+}
+.unilak-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 50%, rgba(26,86,219,0.3) 0%, transparent 60%),
+    radial-gradient(circle at 80% 20%, rgba(99,102,241,0.2) 0%, transparent 55%);
+}
+.unilak-hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 60px 24px;
+  max-width: 800px;
+}
+.unilak-hero-badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.1);
+  color: #93c5fd;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 7px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.15);
+  margin-bottom: 28px;
+}
+.unilak-hero-title {
+  font-size: clamp(38px, 6vw, 72px);
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.1;
+  margin: 0 0 20px;
+  letter-spacing: -0.02em;
+}
+.unilak-hero-highlight {
+  background: linear-gradient(90deg, #60a5fa, #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.unilak-hero-subtitle {
+  font-size: 18px;
+  color: rgba(255,255,255,0.72);
+  line-height: 1.65;
+  margin: 0 0 44px;
+}
+.unilak-hero-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.unilak-btn-primary {
+  display: inline-block;
+  background: linear-gradient(135deg, #1a56db, #1e429f);
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 14px 32px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(26,86,219,0.4);
+  transition: transform 0.15s, box-shadow 0.15s;
+  text-decoration: none;
+}
+.unilak-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(26,86,219,0.5);
+  color: #fff;
+}
+.unilak-btn-primary.unilak-btn-large {
+  font-size: 17px;
+  padding: 16px 42px;
+}
+.unilak-btn-outline {
+  display: inline-block;
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 14px 32px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.25);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.unilak-btn-outline:hover { background: rgba(255,255,255,0.16); }
+.unilak-hero-scroll {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255,255,255,0.4);
+  font-size: 24px;
+  cursor: pointer;
+  animation: bounce 2s infinite;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+
+/* ---- Stats bar ---- */
+.unilak-stats-bar {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  background: #0a143c;
+  padding: 0;
+}
+.unilak-stat-item {
+  flex: 1;
+  min-width: 160px;
+  max-width: 220px;
+  text-align: center;
+  padding: 32px 20px;
+  border-right: 1px solid rgba(255,255,255,0.08);
+}
+.unilak-stat-item:last-child { border-right: none; }
+.unilak-stat-number {
+  font-size: 36px;
+  font-weight: 900;
+  color: #60a5fa;
+  letter-spacing: -0.02em;
+}
+.unilak-stat-label {
+  font-size: 13px;
+  color: rgba(255,255,255,0.6);
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+/* ---- Shared section ---- */
+.unilak-section {
+  padding: 96px 0;
+  background: #fff;
+}
+.unilak-section-alt { background: #f8faff; }
+.unilak-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.unilak-section-header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+.unilak-section-badge {
+  display: inline-block;
+  background: #eff6ff;
+  color: #1a56db;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+}
+.unilak-section-title {
+  font-size: clamp(26px, 3.5vw, 40px);
+  font-weight: 800;
+  color: #111827;
+  margin: 0 0 14px;
+  letter-spacing: -0.02em;
+}
+.unilak-section-desc {
+  font-size: 16px;
+  color: #6b7280;
+  max-width: 560px;
+  margin: 0 auto;
+  line-height: 1.65;
+}
+
+/* ---- About ---- */
+.unilak-about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+.unilak-about-text h2 {
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 800;
+  color: #111827;
+  margin: 8px 0 20px;
+}
+.unilak-about-text p {
+  color: #4b5563;
+  line-height: 1.75;
+  margin-bottom: 16px;
+}
+.unilak-about-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 24px;
+}
+.unilak-highlight-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14.5px;
+  color: #374151;
+}
+.highlight-icon { color: #059669; font-size: 16px; }
+.unilak-about-card-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.unilak-about-mini-card {
+  border-radius: 14px;
+  padding: 24px 20px;
+  text-align: center;
+}
+.unilak-about-mini-card.blue { background: #eff6ff; }
+.unilak-about-mini-card.green { background: #f0fdf4; }
+.unilak-about-mini-card.orange { background: #fff7ed; }
+.unilak-about-mini-card.purple { background: #faf5ff; }
+.mini-card-icon { font-size: 28px; margin-bottom: 10px; }
+.mini-card-label { font-size: 12px; color: #6b7280; font-weight: 600; margin-bottom: 6px; }
+.mini-card-value { font-size: 22px; font-weight: 800; color: #111827; }
+
+/* ---- Programs ---- */
+.unilak-programs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+.unilak-program-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 28px 24px;
+  text-align: center;
+  transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
+}
+.unilak-program-card:hover {
+  box-shadow: 0 8px 30px rgba(26,86,219,0.1);
+  transform: translateY(-4px);
+  border-color: #bfdbfe;
+}
+.program-card-icon { font-size: 36px; margin-bottom: 14px; }
+.unilak-program-card h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 8px;
+}
+.unilak-program-card p {
+  font-size: 13.5px;
+  color: #6b7280;
+  margin: 0 0 16px;
+}
+.program-card-link {
+  background: none;
+  border: none;
+  color: #1a56db;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.program-card-link:hover { text-decoration: underline; }
+
+/* ---- Services grid ---- */
+.unilak-services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 20px;
+}
+.unilak-service-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 28px 24px;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.unilak-service-card:hover {
+  box-shadow: 0 8px 30px rgba(26,86,219,0.1);
+  transform: translateY(-3px);
+}
+.service-card-icon { font-size: 36px; margin-bottom: 16px; }
+.unilak-service-card h3 {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+.unilak-service-card p {
+  font-size: 14px;
+  color: #6b7280;
+  line-height: 1.6;
+  margin: 0 0 20px;
+}
+.service-card-btn {
+  display: inline-block;
+  background: #1a56db;
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 8px;
+  transition: background 0.15s;
+  text-decoration: none;
+}
+.service-card-btn:hover { background: #1e429f; color: #fff; }
+.service-card-btn-disabled {
+  display: inline-block;
+  background: #f3f4f6;
+  color: #9ca3af;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 8px;
+}
+
+/* ---- Activities ---- */
+.unilak-activities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+.unilak-activity-card {
+  background: linear-gradient(135deg, #0a143c, #1a56db);
+  border-radius: 14px;
+  padding: 28px 24px;
+  color: #fff;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.unilak-activity-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(26,86,219,0.35);
+}
+.activity-icon { font-size: 32px; margin-bottom: 12px; }
+.activity-category {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #93c5fd;
+  margin-bottom: 8px;
+}
+.unilak-activity-card h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+.activity-date {
+  font-size: 13px;
+  color: rgba(255,255,255,0.65);
+}
+
+/* ---- CTA section ---- */
+.unilak-cta-section {
+  background: linear-gradient(135deg, #060c2b 0%, #0d1f6e 50%, #1a56db 100%);
+  padding: 96px 24px;
+  text-align: center;
+}
+.unilak-cta-section h2 {
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 800;
+  color: #fff;
+  margin: 0 0 16px;
+}
+.unilak-cta-section p {
+  font-size: 17px;
+  color: rgba(255,255,255,0.72);
+  margin: 0 0 36px;
+}
+
+/* ---- Contact ---- */
+.unilak-contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+}
+.unilak-contact-item {
+  background: #f8faff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 28px 24px;
+  text-align: center;
+}
+.contact-icon { font-size: 32px; margin-bottom: 12px; }
+.unilak-contact-item h4 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 10px;
+}
+.unilak-contact-item p {
+  font-size: 14px;
+  color: #6b7280;
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* ---- Footer ---- */
+.unilak-footer {
+  background: #060c2b;
+  padding: 64px 0 0;
+  color: rgba(255,255,255,0.65);
+}
+.unilak-footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 48px;
+}
+.unilak-footer-logo {
+  font-size: 20px;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 14px;
+}
+.unilak-footer-brand p {
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.unilak-footer-links h4 {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.unilak-footer-links button,
+.unilak-footer-links a,
+.unilak-footer-links span {
+  display: block;
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.55);
+  font-size: 13.5px;
+  padding: 5px 0;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.unilak-footer-links button:hover,
+.unilak-footer-links a:hover { color: #fff; }
+.unilak-footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding: 20px 0;
+  text-align: center;
+  font-size: 13px;
+  color: rgba(255,255,255,0.35);
+}
+
+/* ---- Responsive UNILAK landing ---- */
+@media (max-width: 1024px) {
+  .unilak-about-grid { grid-template-columns: 1fr; gap: 40px; }
+  .unilak-footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .unilak-nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 68px; left: 0; right: 0;
+    background: #0a143c;
+    padding: 16px;
+    gap: 4px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .unilak-nav-links.open { display: flex; }
+  .unilak-hamburger { display: block; }
+  .unilak-about-card-grid { grid-template-columns: 1fr 1fr; }
+  .unilak-footer-grid { grid-template-columns: 1fr; }
+  .unilak-stat-item { min-width: 140px; padding: 24px 16px; }
+}
+@media (max-width: 480px) {
+  .unilak-about-card-grid { grid-template-columns: 1fr; }
+  .unilak-hero-title { font-size: 38px; }
+}
+
+
+/* ============================================================
+   LOGIN PAGE - UNILAK style update
+   ============================================================ */
+.login-brand {
+  text-align: center;
+  margin-bottom: 24px;
+}
+.login-brand-icon { font-size: 40px; margin-bottom: 8px; }
+.login-brand h1 {
+  font-size: 26px;
+  font-weight: 800;
+  color: #111827;
+  margin: 0 0 4px;
+  letter-spacing: -0.01em;
+}
+.login-back {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 13.5px;
+}
+.login-back a { color: var(--primary); font-weight: 500; }
+
+
+/* ============================================================
+   STUDENT PORTAL LAYOUT
+   ============================================================ */
+
+.student-portal-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #f1f5fb;
+}
+
+/* Top bar */
+.student-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(90deg, #0a143c 0%, #1a56db 100%);
+  padding: 0 20px;
+  height: 60px;
+  box-shadow: 0 2px 12px rgba(10,20,60,0.3);
+}
+.student-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.student-menu-toggle {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.7);
+  font-size: 20px;
+  cursor: pointer;
+  display: none;
+  padding: 4px 8px;
+}
+.student-logo-img {
+  height: 36px;
+  width: auto;
+}
+.student-topbar-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.01em;
+}
+.student-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.student-topbar-user {
+  color: rgba(255,255,255,0.75);
+  font-size: 13.5px;
+}
+.student-logout-btn {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 16px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.student-logout-btn:hover { background: rgba(255,255,255,0.2); }
+
+/* Portal body */
+.student-portal-body {
+  display: flex;
+  flex: 1;
+  position: relative;
+}
+
+/* Sidebar */
+.student-sidebar {
+  width: 240px;
+  background: #fff;
+  border-right: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  box-shadow: 2px 0 12px rgba(0,0,0,0.04);
+}
+.student-sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 18px;
+  border-bottom: 1px solid #f3f4f6;
+}
+.student-sidebar-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1a56db, #1e429f);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.student-sidebar-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: #111827;
+}
+.student-sidebar-role {
+  font-size: 12px;
+  color: #6b7280;
+  margin-top: 2px;
+}
+.student-sidebar-nav {
+  flex: 1;
+  padding: 14px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.student-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 9px;
+  color: #374151;
+  font-size: 14.5px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+.student-nav-item:hover {
+  background: #eff6ff;
+  color: #1a56db;
+}
+.student-nav-item.active {
+  background: linear-gradient(135deg, #1a56db, #1e429f);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(26,86,219,0.25);
+}
+.student-nav-icon { font-size: 18px; }
+.student-sidebar-footer {
+  padding: 14px 10px;
+  border-top: 1px solid #f3f4f6;
+}
+.student-sidebar-logout {
+  width: 100%;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.student-sidebar-logout:hover { background: #fee2e2; }
+
+/* Sidebar overlay (mobile) */
+.student-sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 90;
+}
+
+/* Main content */
+.student-main-content {
+  flex: 1;
+  padding: 28px 24px;
+  overflow-y: auto;
+  min-width: 0;
+}
+
+
+/* ============================================================
+   STUDENT PORTAL PAGES
+   ============================================================ */
+
+/* Welcome banner */
+.student-welcome-banner {
+  background: linear-gradient(135deg, #0a143c, #1a56db);
+  border-radius: 14px;
+  padding: 28px 32px;
+  color: #fff;
+  margin-bottom: 24px;
+}
+.student-welcome-banner h1 {
+  font-size: 24px;
+  font-weight: 800;
+  margin: 0 0 6px;
+}
+.student-welcome-banner p {
+  font-size: 14px;
+  color: rgba(255,255,255,0.7);
+  margin: 0;
+}
+
+/* Stats grid */
+.student-stats-grid,
+.student-payments-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.student-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 18px 20px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+}
+.student-stat-card.stat-blue { border-left: 4px solid #1a56db; }
+.student-stat-card.stat-green { border-left: 4px solid #059669; }
+.student-stat-card.stat-orange { border-left: 4px solid #d97706; }
+.student-stat-card.stat-purple { border-left: 4px solid #7c3aed; }
+.stat-icon { font-size: 28px; }
+.stat-label {
+  font-size: 12px;
+  color: #6b7280;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+.stat-value { font-size: 18px; font-weight: 700; color: #111827; }
+
+/* Cards grid */
+.student-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.student-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.student-card:hover {
+  box-shadow: 0 6px 20px rgba(26,86,219,0.09);
+  transform: translateY(-2px);
+}
+.student-card-header {
+  background: linear-gradient(135deg, #f8faff, #eff6ff);
+  padding: 14px 18px;
+  border-bottom: 1px solid #e5e7eb;
+}
+.student-card-header h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1a56db;
+  margin: 0;
+}
+.student-card-body {
+  padding: 16px 18px;
+}
+.student-card-body p {
+  font-size: 13.5px;
+  color: #374151;
+  margin: 0 0 6px;
+  line-height: 1.5;
+}
+.student-card-body p:last-child { margin-bottom: 0; }
+
+/* Recent section */
+.student-recent-section h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 14px;
+}
+
+/* Table */
+.table-responsive { overflow-x: auto; }
+.student-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+}
+.student-table th {
+  background: #f8faff;
+  color: #6b7280;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 12px 16px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+  white-space: nowrap;
+}
+.student-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #f3f4f6;
+  color: #374151;
+}
+.student-table tbody tr:last-child td { border-bottom: none; }
+.student-table tbody tr:hover { background: #f8faff; }
+
+/* Status badges */
+.status-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+.status-paid { background: #d1fae5; color: #065f46; }
+.status-pending { background: #fef3c7; color: #92400e; }
+
+/* Payments page */
+.student-payments-page h1,
+.student-profile-page h1,
+.student-dashboard-page h1 {
+  font-size: 22px;
+  font-weight: 800;
+  color: #111827;
+  margin: 0 0 20px;
+}
+
+/* Empty state */
+.student-empty-state {
+  text-align: center;
+  padding: 48px 16px;
+  color: #9ca3af;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  font-size: 15px;
+}
+
+/* Profile */
+.profile-card {
+  background: linear-gradient(135deg, #0a143c, #1a56db);
+  border-radius: 14px;
+  padding: 36px 24px;
+  text-align: center;
+  margin-bottom: 24px;
+  color: #fff;
+}
+.profile-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  border: 3px solid rgba(255,255,255,0.3);
+  color: #fff;
+  font-size: 32px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+}
+.profile-name {
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+.profile-id {
+  font-size: 14px;
+  color: rgba(255,255,255,0.65);
+}
+.profile-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+.profile-section {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 22px 20px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+}
+.profile-section h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1a56db;
+  margin: 0 0 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #f3f4f6;
+}
+.profile-field {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid #f9fafb;
+  font-size: 14px;
+}
+.profile-field:last-child { border-bottom: none; }
+.field-label {
+  color: #6b7280;
+  font-weight: 600;
+  min-width: 100px;
+  flex-shrink: 0;
+}
+.field-value { color: #111827; font-weight: 500; text-align: right; }
+.profile-hint {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-size: 13.5px;
+  color: #92400e;
+}
+
+/* Error / loading within portal */
+.error-message {
+  background: #fee2e2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  padding: 16px 20px;
+  border-radius: 10px;
+  font-size: 14px;
+  margin: 20px 0;
+}
+
+/* ---- Responsive student portal ---- */
+@media (max-width: 768px) {
+  .student-menu-toggle { display: block; }
+  .student-sidebar {
+    position: fixed;
+    top: 60px; left: 0; bottom: 0;
+    z-index: 95;
+    transform: translateX(-100%);
+    transition: transform 0.25s;
+  }
+  .student-sidebar.open {
+    transform: translateX(0);
+  }
+  .student-sidebar-overlay { display: block; }
+  .student-topbar-user { display: none; }
+  .student-main-content { padding: 16px; }
+  .profile-details-grid { grid-template-columns: 1fr; }
+  .student-cards-grid { grid-template-columns: 1fr 1fr; }
+  .student-welcome-banner { padding: 20px; }
+}
+@media (max-width: 480px) {
+  .student-cards-grid { grid-template-columns: 1fr; }
+  .student-stats-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---- Student form extras ---- */
+.form-account-section {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+}
+.form-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e429f;
+  cursor: pointer;
+}
+.form-checkbox-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+.form-hint {
+  font-size: 12px;
+  color: #6b7280;
+  margin-top: 4px;
+}

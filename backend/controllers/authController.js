@@ -12,7 +12,7 @@ async function login(req, res) {
 
   try {
     const { rows } = await db.query(
-      'SELECT id, name, email, password FROM users WHERE email = $1',
+      'SELECT id, name, email, password, role FROM users WHERE email = $1',
       [email.toLowerCase().trim()]
     );
 
@@ -27,15 +27,26 @@ async function login(req, res) {
       return res.status(401).json({ message: 'Invalid email or password' });
     }
 
+    // If student, also fetch their student record
+    let studentData = null;
+    if (user.role === 'student') {
+      const { rows: sRows } = await db.query(
+        'SELECT * FROM students WHERE user_id = $1',
+        [user.id]
+      );
+      if (sRows.length > 0) studentData = sRows[0];
+    }
+
     const token = jwt.sign(
-      { id: user.id, email: user.email, name: user.name },
+      { id: user.id, email: user.email, name: user.name, role: user.role },
       process.env.JWT_SECRET,
       { expiresIn: '8h' }
     );
 
     return res.json({
       token,
-      user: { id: user.id, name: user.name, email: user.email },
+      user: { id: user.id, name: user.name, email: user.email, role: user.role },
+      student: studentData,
     });
   } catch (err) {
     console.error('[authController.login]', err);
@@ -47,11 +58,23 @@ async function login(req, res) {
 async function getMe(req, res) {
   try {
     const { rows } = await db.query(
-      'SELECT id, name, email, created_at FROM users WHERE id = $1',
+      'SELECT id, name, email, role, created_at FROM users WHERE id = $1',
       [req.user.id]
     );
     if (rows.length === 0) return res.status(404).json({ message: 'User not found' });
-    return res.json(rows[0]);
+
+    const user = rows[0];
+    let studentData = null;
+
+    if (user.role === 'student') {
+      const { rows: sRows } = await db.query(
+        'SELECT * FROM students WHERE user_id = $1',
+        [user.id]
+      );
+      if (sRows.length > 0) studentData = sRows[0];
+    }
+
+    return res.json({ ...user, student: studentData });
   } catch (err) {
     console.error('[authController.getMe]', err);
     return res.status(500).json({ message: 'Server error' });

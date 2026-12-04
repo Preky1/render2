@@ -1,5 +1,5 @@
 import { createContext, useContext, useState } from 'react';
-import { getCurrentUser, getToken, login as doLogin, logout } from '../services/authService';
+import { getCurrentUser, getToken, login as doLogin, logout as doLogout } from '../services/authService';
 
 const AuthContext = createContext(null);
 
@@ -12,9 +12,19 @@ export function AuthProvider({ children }) {
     return data;
   };
 
+  const logout = () => {
+    doLogout();
+    setUser(null);
+  };
+
+  const isAdmin = user?.role === 'admin';
+  const isStudent = user?.role === 'student';
+
   const value = {
     user,
     isAuthenticated: !!getToken(),
+    isAdmin,
+    isStudent,
     login,
     logout,
   };
