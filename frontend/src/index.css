@@ -2659,3 +2659,36 @@ input:focus, select:focus { outline: 2px solid rgba(26,86,219,0.25); border-colo
   .ul2-hero-card { min-width: auto; }
   .ul2-av-grid { grid-template-columns: 1fr; }
 }
+
+/* ============================================================
+   ADMIN MODULES  —  adm- prefix
+   ============================================================ */
+.adm-quick-actions { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:16px; margin-bottom:20px; }
+.adm-quick-action-card { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:20px 12px; background:var(--card); border:1px solid var(--border); border-radius:12px; color:var(--text); font-size:13.5px; font-weight:600; text-align:center; transition:box-shadow 0.15s; text-decoration:none; }
+.adm-quick-action-card:hover { box-shadow:0 4px 16px rgba(26,86,219,0.12); border-color:var(--primary); color:var(--primary); }
+.adm-quick-action-icon { font-size:28px; }
+.adm-activity-feed { display:flex; flex-direction:column; gap:10px; }
+.adm-activity-item { display:flex; align-items:center; gap:12px; padding:10px 14px; border-radius:8px; background:#f8fafc; font-size:13.5px; }
+.adm-activity-icon { font-size:18px; }
+.adm-activity-label { flex:1; color:var(--text); }
+.adm-activity-time { color:var(--muted); font-size:12px; white-space:nowrap; }
+.adm-announcement-list { display:flex; flex-direction:column; gap:10px; margin-bottom:18px; }
+.adm-announcement-banner { display:flex; align-items:flex-start; gap:12px; padding:12px 16px; background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; }
+.adm-announcement-banner-icon { font-size:18px; color:#1a56db; }
+.adm-announcement-banner-title { font-weight:600; font-size:14px; margin-bottom:3px; }
+.adm-announcement-banner-body { font-size:13.5px; color:var(--muted); }
+.adm-report-tabs { display:flex; gap:8px; margin-bottom:20px; flex-wrap:wrap; }
+.adm-report-tab { padding:7px 18px; border-radius:8px; border:1px solid var(--border); background:transparent; font-size:14px; cursor:pointer; transition:background 0.12s; }
+.adm-report-tab.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+.adm-export-btn { margin-top:10px; }
+.adm-content-section { margin-bottom:28px; }
+.adm-content-section-title { font-size:15px; font-weight:700; margin-bottom:12px; color:var(--primary); border-bottom:1px solid var(--border); padding-bottom:6px; }
+.adm-content-field { display:flex; align-items:center; gap:12px; margin-bottom:10px; }
+.adm-content-field label { width:120px; font-size:13px; font-weight:600; color:var(--muted); flex-shrink:0; }
+.adm-content-field input, .adm-content-field textarea { flex:1; }
+.badge-active   { background:#d1fae5; color:#065f46; }
+.badge-inactive { background:#fee2e2; color:#991b1b; }
+.badge-staff    { background:#ede9fe; color:#5b21b6; }
+.badge-enrolled   { background:#d1fae5; color:#065f46; }
+.badge-dropped    { background:#fee2e2; color:#991b1b; }
+.badge-completed  { background:#dbeafe; color:#1e40af; }

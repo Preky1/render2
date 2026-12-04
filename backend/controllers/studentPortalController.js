@@ -117,4 +117,24 @@ async function getDashboard(req, res) {
   }
 }
 
-module.exports = { getMyProfile, getMyPayments, getDashboard };
+// GET /api/student/courses - Get current student's enrolled courses
+async function getMyCourses(req, res) {
+  try {
+    const { rows: sRows } = await db.query(
+      'SELECT id FROM students WHERE user_id=$1', [req.user.id]
+    );
+    if (!sRows.length) return res.status(404).json({ message: 'Student not found' });
+    const { rows } = await db.query(
+      `SELECT e.status, e.enrolled_at, c.code, c.title, c.credits, c.faculty
+       FROM enrollments e JOIN courses c ON c.id = e.course_id
+       WHERE e.student_id = $1 ORDER BY e.enrolled_at DESC`,
+      [sRows[0].id]
+    );
+    return res.json({ courses: rows });
+  } catch (err) {
+    console.error('[studentPortalController.getMyCourses]', err);
+    return res.status(500).json({ message: 'Server error' });
+  }
+}
+
+module.exports = { getMyProfile, getMyPayments, getDashboard, getMyCourses };

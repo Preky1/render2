@@ -12,7 +12,7 @@ async function login(req, res) {
 
   try {
     const { rows } = await db.query(
-      'SELECT id, name, email, password, role FROM users WHERE email = $1',
+      'SELECT id, name, email, password, role, active FROM users WHERE email = $1',
       [email.toLowerCase().trim()]
     );
 
@@ -25,6 +25,10 @@ async function login(req, res) {
 
     if (!passwordMatch) {
       return res.status(401).json({ message: 'Invalid email or password' });
+    }
+
+    if (user.active === false) {
+      return res.status(401).json({ message: 'Account deactivated' });
     }
 
     // If student, also fetch their student record

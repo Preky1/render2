@@ -8,6 +8,17 @@ function formatRwf(n) {
   return `${Number(n || 0).toLocaleString('en-US')} RWF`;
 }
 
+function timeAgo(ts) {
+  if (!ts) return '';
+  const diff = Date.now() - new Date(ts).getTime();
+  const mins = Math.floor(diff / 60000);
+  if (mins < 1) return 'just now';
+  if (mins < 60) return `${mins}m ago`;
+  const hrs = Math.floor(mins / 60);
+  if (hrs < 24) return `${hrs}h ago`;
+  return `${Math.floor(hrs / 24)}d ago`;
+}
+
 export default function Dashboard() {
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
@@ -21,7 +32,7 @@ export default function Dashboard() {
   if (error) return <div className="alert alert-error">{error}</div>;
   if (!data) return <LoadingSpinner />;
 
-  const { stats, recentPayments } = data;
+  const { stats, recentPayments, activityFeed } = data;
 
   return (
     <div>
@@ -36,7 +47,49 @@ export default function Dashboard() {
         <StatsCard title="Unpaid Students" value={stats.unpaid_students} tone="red" />
         <StatsCard title="Total Payments" value={stats.total_payments} />
         <StatsCard title="Amount Collected" value={formatRwf(stats.total_collected)} tone="blue" />
+        <StatsCard title="Total Users" value={stats.total_users} />
+        <StatsCard title="Staff Members" value={stats.total_staff} />
+        <StatsCard title="Announcements" value={stats.active_announcements} />
+        {stats.current_academic_year && (
+          <StatsCard title="Current Academic Year" value={stats.current_academic_year} tone="blue" />
+        )}
       </div>
+
+      <div className="adm-quick-actions" style={{ marginTop: 20 }}>
+        <Link to="/app/users" className="adm-quick-action-card">
+          <span className="adm-quick-action-icon">👥</span>
+          Manage Users
+        </Link>
+        <Link to="/app/fees" className="adm-quick-action-card">
+          <span className="adm-quick-action-icon">💵</span>
+          Fee Structures
+        </Link>
+        <Link to="/app/reports" className="adm-quick-action-card">
+          <span className="adm-quick-action-icon">📈</span>
+          View Reports
+        </Link>
+        <Link to="/app/courses" className="adm-quick-action-card">
+          <span className="adm-quick-action-icon">📚</span>
+          Courses
+        </Link>
+      </div>
+
+      {activityFeed && activityFeed.length > 0 && (
+        <div className="card" style={{ marginTop: 20, marginBottom: 20 }}>
+          <div className="card-header"><h3>Recent Activity</h3></div>
+          <div className="adm-activity-feed">
+            {activityFeed.map((item, i) => (
+              <div key={i} className="adm-activity-item">
+                <span className="adm-activity-icon">{item.type === 'student' ? '🎓' : '💳'}</span>
+                <span className="adm-activity-label">
+                  <strong>{item.action}</strong> — {item.label}
+                </span>
+                <span className="adm-activity-time">{timeAgo(item.ts)}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       <div className="card">
         <div className="card-header">

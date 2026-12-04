@@ -7,6 +7,15 @@ const studentRoutes = require('./routes/studentRoutes');
 const paymentRoutes = require('./routes/paymentRoutes');
 const dashboardRoutes = require('./routes/dashboardRoutes');
 const studentPortalRoutes = require('./routes/studentPortalRoutes');
+const userRoutes         = require('./routes/userRoutes');
+const feeRoutes          = require('./routes/feeRoutes');
+const academicRoutes     = require('./routes/academicRoutes');
+const reportRoutes       = require('./routes/reportRoutes');
+const announcementRoutes = require('./routes/announcementRoutes');
+const contentRoutes      = require('./routes/contentRoutes');
+const courseRoutes       = require('./routes/courseRoutes');
+const enrollmentRoutes   = require('./routes/enrollmentRoutes');
+const staffRoutes        = require('./routes/staffRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -47,6 +56,15 @@ app.use('/api/students', studentRoutes);
 app.use('/api/payments', paymentRoutes);
 app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/student', studentPortalRoutes); // Student self-service portal
+app.use('/api/users',         userRoutes);
+app.use('/api/fees',          feeRoutes);
+app.use('/api/academic',      academicRoutes);
+app.use('/api/reports',       reportRoutes);
+app.use('/api/announcements', announcementRoutes);
+app.use('/api/content',       contentRoutes);
+app.use('/api/courses',       courseRoutes);
+app.use('/api/enrollments',   enrollmentRoutes);
+app.use('/api/staff',         staffRoutes);
 
 // 404
 app.use((req, res) => res.status(404).json({ message: 'Route not found' }));

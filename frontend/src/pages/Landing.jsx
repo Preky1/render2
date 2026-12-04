@@ -144,6 +144,14 @@ export default function Landing() {
   const [mobileOpen, setMobileOpen] = useState(null); // index or null
   const [scrolled, setScrolled] = useState(false);
   const [burgerOpen, setBurgerOpen] = useState(false);
+  const [content, setContent] = useState({});
+
+  useEffect(() => {
+    fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/content/public`)
+      .then((r) => r.json())
+      .then(setContent)
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 10);
@@ -297,12 +305,10 @@ export default function Landing() {
         <div className="ul2-hero-content">
           <div className="ul2-hero-eyebrow">Est. 2003 · Kigali, Rwanda · HEC Accredited</div>
           <h1 className="ul2-hero-title">
-            Shaping Leaders,<br />
-            <em>Transforming</em> Communities
+            {content?.hero?.title ?? <>Shaping Leaders,<br /><em>Transforming</em> Communities</>}
           </h1>
           <p className="ul2-hero-sub">
-            The University of Kigali offers world-class undergraduate and postgraduate programs 
-            that prepare you for a future without limits.
+            {content?.hero?.subtitle ?? 'The University of Kigali offers world-class undergraduate and postgraduate programs that prepare you for a future without limits.'}
           </p>
           <div className="ul2-hero-btns">
             <Link to="/login" className="ul2-btn-gold">Access Student Portal</Link>
@@ -332,11 +338,11 @@ export default function Landing() {
       {/* ══ STATS ══ */}
       <section className="ul2-stats-section">
         <div className="ul2-container">
-          <CounterStat value={8000} label="Students" suffix="+" icon="🎓" />
+          <CounterStat value={parseInt(content?.stats?.students) || 8000} label="Students" suffix="+" icon="🎓" />
           <div className="ul2-stats-divider" />
-          <CounterStat value={300} label="Academic Staff" suffix="+" icon="👨‍🏫" />
+          <CounterStat value={parseInt(content?.stats?.staff) || 300} label="Academic Staff" suffix="+" icon="👨‍🏫" />
           <div className="ul2-stats-divider" />
-          <CounterStat value={40} label="Programs" suffix="+" icon="📚" />
+          <CounterStat value={parseInt(content?.stats?.programs) || 40} label="Programs" suffix="+" icon="📚" />
           <div className="ul2-stats-divider" />
           <CounterStat value={94} label="Graduation Rate" suffix="%" icon="🏆" />
           <div className="ul2-stats-divider" />
@@ -351,14 +357,10 @@ export default function Landing() {
             <div className="ul2-pill">About UNILAK</div>
             <h2>Excellence in Education Since 2003</h2>
             <p>
-              The University of Kigali (UNILAK) is a premier private university committed to academic 
-              excellence, research, and community engagement. Located in the heart of Kigali, Rwanda, 
-              we prepare graduates for leadership in a rapidly changing world.
+              {content?.about?.text1 ?? 'The University of Kigali (UNILAK) is a premier private university committed to academic excellence, research, and community engagement. Located in the heart of Kigali, Rwanda, we prepare graduates for leadership in a rapidly changing world.'}
             </p>
             <p>
-              Our mission: affordable, quality higher education that drives Rwanda's socioeconomic 
-              development. We foster critical thinking, innovation, and ethical leadership across 
-              every discipline.
+              {content?.about?.text2 ?? "Our mission: affordable, quality higher education that drives Rwanda's socioeconomic development. We foster critical thinking, innovation, and ethical leadership across every discipline."}
             </p>
             <ul className="ul2-checklist">
               <li>Accredited by the Higher Education Council (HEC) Rwanda</li>
@@ -373,7 +375,7 @@ export default function Landing() {
           <div className="ul2-about-visual">
             <div className="ul2-av-main">
               <div className="ul2-av-badge">
-                <span className="ul2-av-badge-num">20<sup>+</sup></span>
+                <span className="ul2-av-badge-num">{parseInt(content?.stats?.years) || 20}<sup>+</sup></span>
                 <span className="ul2-av-badge-txt">Years of Excellence</span>
               </div>
               <div className="ul2-av-grid">
@@ -487,10 +489,10 @@ export default function Landing() {
           </div>
           <div className="ul2-contact-grid">
             {[
-              { icon: '📍', title: 'Address', lines: ['KN 3 Rd, Kigali, Rwanda', 'P.O. Box 2098'] },
-              { icon: '📞', title: 'Phone', lines: ['+250 788 123 456', '+250 252 123 456'] },
-              { icon: '✉️', title: 'Email', lines: ['info@unilak.ac.rw', 'admissions@unilak.ac.rw'] },
-              { icon: '🕐', title: 'Office Hours', lines: ['Mon – Fri: 8:00 AM – 5:00 PM', 'Sat: 9:00 AM – 1:00 PM'] },
+              { icon: '📍', title: 'Address', lines: (content?.contact?.address || 'KN 3 Rd, Kigali, Rwanda\nP.O. Box 2098').split('\n') },
+              { icon: '📞', title: 'Phone', lines: (content?.contact?.phone || '+250 788 123 456\n+250 252 123 456').split('\n') },
+              { icon: '✉️', title: 'Email', lines: (content?.contact?.email || 'info@unilak.ac.rw\nadmissions@unilak.ac.rw').split('\n') },
+              { icon: '🕐', title: 'Office Hours', lines: (content?.contact?.hours || 'Mon – Fri: 8:00 AM – 5:00 PM\nSat: 9:00 AM – 1:00 PM').split('\n') },
             ].map((c) => (
               <div key={c.title} className="ul2-contact-card">
                 <div className="ul2-contact-icon">{c.icon}</div>

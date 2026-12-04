@@ -1,0 +1,82 @@
+{
+  "verdict": "CHANGES_REQUESTED",
+  "findings": [
+    {
+      "id": 1,
+      "severity": "HIGH",
+      "title": "Student announcement endpoint URL contradicts requirements AC-9",
+      "location": "Requirements FR-5.5 / AC-9 vs. Design Module 5",
+      "summary": "Requirements specify GET /api/announcements?role=student (student JWT) but design routes students to GET /api/student/announcements. The acceptance criterion AC-9 literally tests the /api/announcements?role=student URL which will return 403 under the design's implementation. The conflict must be explicitly resolved — either update AC-9 and FR-5.5 to reference the new URL, or revert the routing approach."
+    },
+    {
+      "id": 2,
+      "severity": "HIGH",
+      "title": "active=NULL invariant and authController.login safety not documented",
+      "location": "Design Overview / Database Schema Changes / Module 1 authController modification",
+      "summary": "The design adds 'if (user.active === false)' to authController.login but never documents the invariant that the NOT NULL DEFAULT true column guarantees no NULL values after migration. The DO$$ block backfill and CREATE TABLE column default together ensure this, but the design must state it explicitly so the implementer knows the strict-equality check on false is safe and intentional."
+    },
+    {
+      "id": 3,
+      "severity": "HIGH",
+      "title": "Test count stated as 23 everywhere; actual count is approximately 21",
+      "location": "Design Overview, NFR-1, AC-19, Testability section",
+      "summary": "The api.test.js file has approximately 21 check() calls, not 23. Every reference to '23 existing tests' is incorrect. AC-19 ('npm test reports all 23 original tests as PASS') is an acceptance criterion against a wrong number."
+    },
+    {
+      "id": 4,
+      "severity": "MEDIUM",
+      "title": "PUT /api/users/:id: omitting active sends NULL to a NOT NULL column",
+      "location": "Module 1 userController, Validation Rules table",
+      "summary": "The SQL uses active=$4 unconditionally. If the client omits active, pg sends NULL, triggering a NOT NULL constraint violation (error 23502). The validation table says active 'defaults to current value if omitted' but the SQL does not implement that. Fix: either require active in the PUT body, or use COALESCE($4, active) in the SQL."
+    },
+    {
+      "id": 5,
+      "severity": "MEDIUM",
+      "title": "GET /api/reports/outstanding has no row limit — unbounded result for large datasets",
+      "location": "Module 4, reportController",
+      "summary": "Report endpoints have no query parameters and no LIMIT clause. The other two report endpoints return bounded aggregates, but GET /api/reports/outstanding joins students to payments and can return thousands of rows with no limit. Add LIMIT 500 (or document the volume assumption) to prevent oversized responses."
+    },
+    {
+      "id": 6,
+      "severity": "MEDIUM",
+      "title": "StudentDashboard new useEffect hooks missing dependency arrays",
+      "location": "Frontend StudentDashboard.jsx additions section",
+      "summary": "The two new fetches (announcements, courses) are described as running 'after loadDashboard completes' but the design never specifies their useEffect dependency arrays. Without [], they might re-run unexpectedly. The design must state: both use useEffect(() => { ... }, []) to run once on mount."
+    },
+    {
+      "id": 7,
+      "severity": "MEDIUM",
+      "title": "Content.jsx page render flow is entirely unspecified",
+      "location": "Module 6 frontend section, File Change Summary",
+      "summary": "Every other module page has an explicit description of how it loads data, renders fields, and submits changes. Content.jsx is listed in the file change summary but has no description of its render structure, how it calls GET /api/content, how the per-field save works, or how the contentService.js exports are defined. This leaves the coder with no concrete guidance."
+    },
+    {
+      "id": 8,
+      "severity": "MEDIUM",
+      "title": "Courses list page cannot show enrollment counts under current enrollment endpoint design",
+      "location": "Module 7, courseController getCourses, Courses.jsx",
+      "summary": "GET /api/enrollments returns 400 when both course_id and student_id are absent. Courses.jsx needs enrollment counts per course for the list view. Fix: add a subquery COUNT to GET /api/courses so each course row includes enrollment_count, eliminating the need to call the enrollment endpoint from the list page."
+    },
+    {
+      "id": 9,
+      "severity": "NIT",
+      "title": "PaymentNew.jsx cited as inline-form pattern but actually uses a separate PaymentForm component",
+      "location": "Frontend page component patterns section",
+      "summary": "PaymentNew.jsx imports <PaymentForm /> and is not an inline form. The pattern reference is incorrect. Remove the PaymentNew.jsx example or replace it with an accurate description of the chosen form approach."
+    },
+    {
+      "id": 10,
+      "severity": "NIT",
+      "title": "Dashboard.jsx service import path not mentioned in Module 9 frontend additions",
+      "location": "Module 9 / Dashboard.jsx additions",
+      "summary": "Dashboard.jsx imports fetchDashboardStats from paymentService.js (not a dashboardService.js). The design should note that activityFeed will appear automatically in the existing service response, and that the destructure becomes const { stats, recentPayments, activityFeed } = data with no service file change needed."
+    },
+    {
+      "id": 11,
+      "severity": "NIT",
+      "title": "Sidebar.jsx footer element disposition is ambiguous",
+      "location": "Frontend Sidebar.jsx section",
+      "summary": "The actual Sidebar.jsx has <div className='sidebar-footer'>Admin Panel</div>. The design says 'component structure and CSS classes are unchanged' but only specifies changes to the links array and logo text. Whether the footer is preserved is left implicit. Add a sentence confirming the sidebar-footer div is preserved."
+    }
+  ]
+}

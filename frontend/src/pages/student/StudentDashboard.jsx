@@ -1,14 +1,25 @@
 import { useEffect, useState } from 'react';
 import { getMyDashboard } from '../../services/studentPortalService';
+import api from '../../services/api';
 import LoadingSpinner from '../../components/LoadingSpinner';
 
 export default function StudentDashboard() {
   const [dashboard, setDashboard] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [announcements, setAnnouncements] = useState([]);
+  const [courses, setCourses] = useState([]);
 
   useEffect(() => {
     loadDashboard();
+  }, []);
+
+  useEffect(() => {
+    api.get('/api/student/announcements').then((r) => setAnnouncements(r.data.announcements || [])).catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    api.get('/api/student/courses').then((r) => setCourses(r.data.courses || [])).catch(() => {});
   }, []);
 
   const loadDashboard = async () => {
@@ -32,6 +43,21 @@ export default function StudentDashboard() {
 
   return (
     <div className="student-dashboard-page">
+      {/* Announcement banner */}
+      {announcements.length > 0 && (
+        <div className="adm-announcement-list">
+          {announcements.slice(0, 3).map((a) => (
+            <div key={a.id} className="adm-announcement-banner">
+              <span className="adm-announcement-banner-icon">📢</span>
+              <div>
+                <div className="adm-announcement-banner-title">{a.title}</div>
+                <div className="adm-announcement-banner-body">{a.body}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
       {/* Welcome banner */}
       <div className="student-welcome-banner">
         <h1>Welcome, {student.full_name}!</h1>
@@ -94,6 +120,27 @@ export default function StudentDashboard() {
             <p>Total Payments: {payments.payment_count}</p>
             <p>Paid: RWF {payments.total_paid.toLocaleString()}</p>
             <p>Pending: RWF {payments.total_pending.toLocaleString()}</p>
+          </div>
+        </div>
+
+        <div className="student-card">
+          <div className="student-card-header">
+            <h3>📚 My Courses</h3>
+          </div>
+          <div className="student-card-body">
+            {courses.length === 0 ? (
+              <p>No courses enrolled yet.</p>
+            ) : (
+              <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+                {courses.slice(0, 4).map((c, i) => (
+                  <li key={i} style={{ marginBottom: 6, fontSize: 13 }}>
+                    <strong>{c.code}</strong> — {c.title}
+                    <span className={`badge badge-${c.status}`} style={{ marginLeft: 8 }}>{c.status}</span>
+                  </li>
+                ))}
+                {courses.length > 4 && <li style={{ color: 'var(--muted)', fontSize: 12 }}>+{courses.length - 4} more</li>}
+              </ul>
+            )}
           </div>
         </div>
 
