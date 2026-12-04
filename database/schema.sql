@@ -32,10 +32,16 @@ DO $$ BEGIN
 END $$;
 
 -- Update users role CHECK constraint to include 'staff'
+-- Only add the new constraint if it doesn't already allow 'staff'
 DO $$ BEGIN
-  ALTER TABLE users DROP CONSTRAINT IF EXISTS users_role_check;
-  ALTER TABLE users ADD CONSTRAINT users_role_check
-    CHECK (role IN ('admin', 'student', 'staff'));
+  IF NOT EXISTS (
+    SELECT 1 FROM information_schema.check_constraints
+    WHERE constraint_name = 'users_role_check_v2'
+  ) THEN
+    ALTER TABLE users DROP CONSTRAINT IF EXISTS users_role_check;
+    ALTER TABLE users ADD CONSTRAINT users_role_check_v2
+      CHECK (role IN ('admin', 'student', 'staff'));
+  END IF;
 END $$;
 
 -- Students (linked to user accounts for student portal access)
