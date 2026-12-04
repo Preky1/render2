@@ -50,7 +50,7 @@ export default function Payments() {
     <div>
       <div className="page-header">
         <h2>Payments</h2>
-        <Link to="/payments/new" className="btn btn-primary">+ Record Payment</Link>
+        <Link to="/app/payments/new" className="btn btn-primary">+ Record Payment</Link>
       </div>
 
       {error && <div className="alert alert-error">{error}</div>}

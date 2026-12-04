@@ -1,9 +1,9 @@
 import { NavLink } from 'react-router-dom';
 
 const links = [
-  { to: '/dashboard', label: 'Dashboard', icon: '📊' },
-  { to: '/students', label: 'Students', icon: '🎓' },
-  { to: '/payments', label: 'Payments', icon: '💰' },
+  { to: '/app/dashboard', label: 'Dashboard', icon: '📊' },
+  { to: '/app/students', label: 'Students', icon: '🎓' },
+  { to: '/app/payments', label: 'Payments', icon: '💰' },
 ];
 
 export default function Sidebar() {

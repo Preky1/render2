@@ -27,7 +27,7 @@ export default function Dashboard() {
     <div>
       <div className="page-header">
         <h2>Dashboard</h2>
-        <Link to="/students/new" className="btn btn-primary">+ Add Student</Link>
+        <Link to="/app/students/new" className="btn btn-primary">+ Add Student</Link>
       </div>
 
       <div className="stats-grid">
@@ -41,7 +41,7 @@ export default function Dashboard() {
       <div className="card">
         <div className="card-header">
           <h3>Recent Payments</h3>
-          <Link to="/payments/new" className="btn btn-outline btn-sm">+ Record Payment</Link>
+          <Link to="/app/payments/new" className="btn btn-outline btn-sm">+ Record Payment</Link>
         </div>
 
         {recentPayments.length === 0 ? (

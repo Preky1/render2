@@ -22,7 +22,7 @@ export default function StudentEdit() {
     setError('');
     try {
       await updateStudent(id, values);
-      navigate(`/students/${id}`);
+      navigate(`/app/students/${id}`);
     } catch (err) {
       setError(err.response?.data?.message || 'Failed to update student');
     } finally {
@@ -37,7 +37,7 @@ export default function StudentEdit() {
     <div>
       <div className="page-header">
         <h2>Edit Student</h2>
-        <Link to={`/students/${id}`} className="btn btn-outline">Back to Details</Link>
+        <Link to={`/app/students/${id}`} className="btn btn-outline">Back to Details</Link>
       </div>
       {error && <div className="alert alert-error">{error}</div>}
       <div className="card">

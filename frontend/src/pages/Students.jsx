@@ -55,7 +55,7 @@ export default function Students() {
     <div>
       <div className="page-header">
         <h2>Students</h2>
-        <Link to="/students/new" className="btn btn-primary">+ Add Student</Link>
+        <Link to="/app/students/new" className="btn btn-primary">+ Add Student</Link>
       </div>
 
       {error && <div className="alert alert-error">{error}</div>}
@@ -90,7 +90,7 @@ export default function Students() {
               </thead>
               <tbody>
                 {students.map((s) => (
-                  <tr key={s.id} className="row-click" onClick={() => navigate(`/students/${s.id}`)}>
+                  <tr key={s.id} className="row-click" onClick={() => navigate(`/app/students/${s.id}`)}>
                     <td>{s.student_id}</td>
                     <td>{s.full_name}</td>
                     <td>{s.program}</td>
@@ -102,8 +102,8 @@ export default function Students() {
                       </span>
                     </td>
                     <td onClick={(e) => e.stopPropagation()}>
-                      <Link className="btn btn-outline btn-xs" to={`/students/${s.id}`}>View</Link>{' '}
-                      <Link className="btn btn-outline btn-xs" to={`/students/${s.id}/edit`}>Edit</Link>{' '}
+                      <Link className="btn btn-outline btn-xs" to={`/app/students/${s.id}`}>View</Link>{' '}
+                      <Link className="btn btn-outline btn-xs" to={`/app/students/${s.id}/edit`}>Edit</Link>{' '}
                       <button className="btn btn-danger btn-xs" onClick={() => setToDelete(s)}>Delete</button>
                     </td>
                   </tr>

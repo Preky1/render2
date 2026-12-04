@@ -30,9 +30,9 @@ export default function StudentDetail() {
       <div className="page-header">
         <h2>{student.full_name}</h2>
         <div>
-          <Link to={`/students/${id}/edit`} className="btn btn-outline">Edit</Link>{' '}
-          <Link to="/payments/new" className="btn btn-primary">+ Record Payment</Link>{' '}
-          <Link to="/students" className="btn btn-outline">Back</Link>
+          <Link to={`/app/students/${id}/edit`} className="btn btn-outline">Edit</Link>{' '}
+          <Link to="/app/payments/new" className="btn btn-primary">+ Record Payment</Link>{' '}
+          <Link to="/app/students" className="btn btn-outline">Back</Link>
         </div>
       </div>
 

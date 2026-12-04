@@ -13,7 +13,7 @@ export default function PaymentNew() {
     setError('');
     try {
       await createPayment(values);
-      navigate(`/payments`);
+      navigate(`/app/payments`);
     } catch (err) {
       setError(err.response?.data?.message || 'Failed to create payment');
     } finally {
@@ -25,7 +25,7 @@ export default function PaymentNew() {
     <div>
       <div className="page-header">
         <h2>Record Payment</h2>
-        <Link to="/payments" className="btn btn-outline">Back to Payments</Link>
+        <Link to="/app/payments" className="btn btn-outline">Back to Payments</Link>
       </div>
       {error && <div className="alert alert-error">{error}</div>}
       <div className="card">
